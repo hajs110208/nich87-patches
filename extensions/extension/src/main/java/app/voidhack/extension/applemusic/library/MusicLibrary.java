@@ -248,6 +248,22 @@ public final class MusicLibrary {
         }
     }
 
+    void deletePlaylist(long persistentId) throws ReflectiveOperationException, IOException {
+        checkCancelled();
+        try (MusicReflection.Handle item = itemInfo(1, 1, persistentId);
+             MusicReflection.Handle result = new MusicReflection.Handle(call(nativeLibrary, "deleteFromLibrary", item.value, false))) {
+            checkError(call(result.value, "getMediaError"));
+        }
+    }
+
+    /** Favorites, folders, smart and collaborative playlists are never removed by a restore. */
+    static boolean isRemovablePlaylist(Object playlist) throws ReflectiveOperationException {
+        return !Boolean.TRUE.equals(call(playlist, "isSmart"))
+                && !Boolean.TRUE.equals(call(playlist, "isFolder"))
+                && !Boolean.TRUE.equals(call(playlist, "isFavoritesPlaylist"))
+                && !Boolean.TRUE.equals(call(playlist, "isCollaborative"));
+    }
+
     Map<Long, String> queryArtworkUrls(List<Long> persistentIds) {
         Map<Long, String> urls = new LinkedHashMap<>();
         if (persistentIds == null || persistentIds.isEmpty()) return urls;

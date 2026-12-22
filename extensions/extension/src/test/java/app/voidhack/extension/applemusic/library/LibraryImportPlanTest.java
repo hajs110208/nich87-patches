@@ -54,4 +54,33 @@ public class LibraryImportPlanTest {
         assertTrue(plan.additions.isEmpty());
         assertEquals(0, plan.unresolvedLibraryTracks);
     }
+
+    @Test public void songsAndPlaylistsOutsideTheBackupAreRemoved() {
+        LibraryBackup.Playlist keep = new LibraryBackup.Playlist("Keep", "", List.of(first));
+        LibraryBackup.Playlist drop = new LibraryBackup.Playlist("Drop", "", List.of(second));
+        LibraryBackup source = new LibraryBackup(List.of(first), List.of(keep));
+        LibraryBackup destination = new LibraryBackup(List.of(first, second), List.of(drop, keep, keep));
+
+        LibraryImportPlan plan = new LibraryImportPlan(source, destination);
+
+        assertEquals(List.of(1), plan.removedTracks);
+        assertEquals(List.of(0, 2), plan.removedPlaylists);
+        assertTrue(plan.playlists.isEmpty());
+    }
+
+    @Test public void songsUsedByBackupPlaylistsAreKept() {
+        LibraryBackup.Playlist mix = new LibraryBackup.Playlist("Mix", "", List.of(second));
+
+        LibraryImportPlan plan = new LibraryImportPlan(new LibraryBackup(List.of(first), List.of(mix)),
+                new LibraryBackup(List.of(first, second), List.of()));
+
+        assertTrue(plan.removedTracks.isEmpty());
+    }
+
+    @Test public void playlistOnlyBackupKeepsAllSongs() {
+        LibraryImportPlan plan = new LibraryImportPlan(new LibraryBackup(List.of(), List.of()),
+                new LibraryBackup(List.of(first, second), List.of()));
+
+        assertTrue(plan.removedTracks.isEmpty());
+    }
 }

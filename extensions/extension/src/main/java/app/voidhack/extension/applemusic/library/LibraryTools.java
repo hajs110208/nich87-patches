@@ -165,7 +165,9 @@ public final class LibraryTools extends Fragment {
                                         quantity(getActivity(), "created", result.created),
                                         quantity(getActivity(), "existing", result.existing),
                                         quantity(getActivity(), "unresolved_tracks", result.skipped),
-                                        quantity(getActivity(), "unresolved_playlists", result.unresolvedPlaylists))))).show();
+                                        quantity(getActivity(), "unresolved_playlists", result.unresolvedPlaylists),
+                                        quantity(getActivity(), "removed_songs", result.removedSongs),
+                                        quantity(getActivity(), "removed_playlists", result.removedPlaylists))))).show();
     }
 
     private void prepareDownloads() {
