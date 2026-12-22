@@ -42,6 +42,7 @@ public final class PatchSettings {
     static boolean minimizeBottomBar() { return false; }
     static boolean immersive() { return false; }
     static boolean lyrics() { return false; }
+    static boolean sing() { return false; }
     static boolean libraryTools() { return false; }
     static boolean metadataRepair() { return false; }
     static boolean unavailableRepair() { return false; }
@@ -62,7 +63,7 @@ public final class PatchSettings {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return items;
         try {
             String lyricsTitle = lyrics() ? LrclibController.settingsTitle(activity) : null;
-            if (!hasAppearance(activity) && lyricsTitle == null && !BinauralSettings.available()
+            if (!hasAppearance(activity) && lyricsTitle == null && !hasAudio()
                     && !hasLibrary() && !discord()) return items;
 
             Object action = MusicReflection.action(() -> {
@@ -89,7 +90,13 @@ public final class PatchSettings {
     }
 
     private static boolean hasBottomBarMinimizer(Context context) {
-        return minimizeBottomBar() && context.getResources().getConfiguration().screenWidthDp < 600;
+        return minimizeBottomBar() && !usesNavigationDrawer(context);
+    }
+
+    public static boolean usesNavigationDrawer(Context context) {
+        var resources = context.getResources();
+        int id = resources.getIdentifier("useNavigationDrawer", "bool", context.getPackageName());
+        return id != 0 && resources.getBoolean(id);
     }
 
     public static SharedPreferences appearancePreferences(Context context) {
@@ -98,6 +105,10 @@ public final class PatchSettings {
 
     private static boolean hasGlass() {
         return Build.VERSION.SDK_INT >= 33 && liquidGlass();
+    }
+
+    private static boolean hasAudio() {
+        return BinauralSettings.available() || sing();
     }
 
     private static boolean hasLibrary() {
@@ -121,8 +132,12 @@ public final class PatchSettings {
             if (lyricsTitle != null) {
                 entry(section("lyrics"), lyricsTitle, () -> LrclibController.openSettings(activity));
             }
-            if (BinauralSettings.available()) {
-                entry(section("audio"), BinauralSettings.title(activity), () -> BinauralSettings.open(activity));
+            if (hasAudio()) {
+                LinearLayout audio = section("audio");
+                if (BinauralSettings.available()) {
+                    entry(audio, BinauralSettings.title(activity), () -> BinauralSettings.open(activity));
+                }
+                if (sing()) entry(audio, SingSettings.title(activity), () -> SingSettings.open(activity));
             }
             if (hasLibrary()) {
                 LinearLayout library = section("library");

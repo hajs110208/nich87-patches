@@ -21,13 +21,24 @@ public final class MusicLibrary {
     final Object pointer;
     final Object nativeLibrary;
     final AtomicBoolean cancelled;
+    private final ItemVisitor itemVisitor;
+
+    // The entity is borrowed for this call only. Its native handle closes after conversion.
+    interface ItemVisitor {
+        void accept(Object song, Object entity) throws ReflectiveOperationException;
+    }
 
     static Object sharedLibrary() throws ReflectiveOperationException {
         return invoke("com.apple.android.medialibrary.library.a", binding("d0", "h0"));
     }
 
     MusicLibrary(AtomicBoolean cancelled) throws ReflectiveOperationException, IOException {
+        this(cancelled, null);
+    }
+
+    MusicLibrary(AtomicBoolean cancelled, ItemVisitor itemVisitor) throws ReflectiveOperationException, IOException {
         this.cancelled = cancelled;
+        this.itemVisitor = itemVisitor;
         library = sharedLibrary();
         if (library == null || !(Boolean) call(library, "isReady")) {
             throw new LibraryFailure("sync_required");
@@ -110,7 +121,9 @@ public final class MusicLibrary {
                 for (int i = 0; i < count; i++) {
                     checkCancelled();
                     try (MusicReflection.Handle entity = new MusicReflection.Handle(call(result, "getItemAtIdx", i))) {
-                        items.add(invoke(ENTITY_CONVERTER, playlists ? "i" : "g", entity.value));
+                        Object model = invoke(ENTITY_CONVERTER, playlists ? "i" : "g", entity.value);
+                        if (!playlists && itemVisitor != null && model != null) itemVisitor.accept(model, entity.get());
+                        items.add(model);
                     }
                 }
                 return items;
@@ -233,6 +246,22 @@ public final class MusicLibrary {
              MusicReflection.Handle result = new MusicReflection.Handle(call(nativeLibrary, "deleteFromLibrary", item.value, false))) {
             checkError(call(result.value, "getMediaError"));
         }
+    }
+
+    void deletePlaylist(long persistentId) throws ReflectiveOperationException, IOException {
+        checkCancelled();
+        try (MusicReflection.Handle item = itemInfo(1, 1, persistentId);
+             MusicReflection.Handle result = new MusicReflection.Handle(call(nativeLibrary, "deleteFromLibrary", item.value, false))) {
+            checkError(call(result.value, "getMediaError"));
+        }
+    }
+
+    /** Favorites, folders, smart and collaborative playlists are never removed by a restore. */
+    static boolean isRemovablePlaylist(Object playlist) throws ReflectiveOperationException {
+        return !Boolean.TRUE.equals(call(playlist, "isSmart"))
+                && !Boolean.TRUE.equals(call(playlist, "isFolder"))
+                && !Boolean.TRUE.equals(call(playlist, "isFavoritesPlaylist"))
+                && !Boolean.TRUE.equals(call(playlist, "isCollaborative"));
     }
 
     Map<Long, String> queryArtworkUrls(List<Long> persistentIds) {

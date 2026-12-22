@@ -18,7 +18,7 @@
     <string name="voidhack_library_checking_downloads">Checking library downloads…</string>
     <string name="voidhack_library_requesting_downloads">Requesting downloads…</string>
     <string name="voidhack_library_stop_export">Stopping may leave an incomplete backup file.</string>
-    <string name="voidhack_library_stop_import">Stopping keeps songs and playlists already added.</string>
+    <string name="voidhack_library_stop_import">Nothing is removed until everything is added. Stopping keeps what was already changed.</string>
     <string name="voidhack_library_stop_download">Stopping keeps download requests already sent.</string>
     <string name="voidhack_library_stopped">Stopped</string>
     <string name="voidhack_library_stopped_read">The operation was stopped.</string>
@@ -26,13 +26,13 @@
     <string name="voidhack_library_import_result">Import result</string>
     <string name="voidhack_library_download_result">Download requests</string>
     <string name="voidhack_library_count_pair">%1$s\n%2$s</string>
-    <string name="voidhack_library_import_preview">%1$s\n\nMissing songs and new playlists will be added; matching playlists will be skipped. Your existing music will be kept.</string>
+    <string name="voidhack_library_import_preview">%1$s\n\nThis replaces your library with the backup. Songs and playlists that are not in the backup will be deleted, including on other synced devices. This cannot be undone, so export your current library first. A backup without songs keeps your songs and replaces only playlists.</string>
     <string name="voidhack_library_download_preview">%1$s\n\nDownload available songs allowed by Content Restrictions? Apple Music download settings apply.</string>
     <string name="voidhack_library_download_empty">All available songs are already downloaded or queued.</string>
     <string name="voidhack_library_download_progress">Download requests: %1$d / %2$d</string>
     <string name="voidhack_library_download_summary">%1$s\n\nCheck Downloading in your library for progress. Apple Music account, connection and storage settings apply.</string>
     <string name="voidhack_library_download_stopped">Requests already sent are kept.</string>
-    <string name="voidhack_library_restore_summary">%1$s\n%2$s\n%3$s\n%4$s\n%5$s\n\nApple Music handles syncing. Songs without a catalog ID must already be in your library; playlists with missing local songs are skipped to preserve their contents.</string>
+    <string name="voidhack_library_restore_summary">%1$s\n%2$s\n%3$s\n%4$s\n%5$s\n%6$s\n%7$s\n\nApple Music handles syncing. Songs without a catalog ID must already be in your library; playlists with missing local songs are not rebuilt, and existing playlists with the same name are kept.</string>
     <string name="voidhack_library_failed_title">Couldn’t complete the operation</string>
     <string name="voidhack_library_operation_failed">Apple Music couldn’t complete this operation. Try again after checking your connection and library sync.</string>
     <string name="voidhack_library_restarted">The app restarted. Choose Export again to create a backup.</string>
@@ -51,6 +51,7 @@
     <string name="voidhack_library_download_data_saver">Connect to Wi-Fi or turn off Data Saver in Apple Music settings, then try again.</string>
     <string name="voidhack_library_library_changed">The library changed while being read. Wait for syncing to finish and try again.</string>
     <string name="voidhack_library_playlist_mismatch">Apple Music saved a playlist with different contents. Check your library before importing again.</string>
+    <string name="voidhack_library_playlist_not_removed">Apple Music did not delete some playlists. Check your library.</string>
     <string name="voidhack_library_playlist_unresolved">Apple Music couldn’t find a playlist song. The playlist was not saved.</string>
     <string name="voidhack_library_native_error">Apple Music returned error %1$d. Changes already applied are kept; check your library before retrying.</string>
     <plurals name="voidhack_library_songs"><item quantity="one">%d library song</item><item quantity="other">%d library songs</item></plurals>
@@ -59,7 +60,9 @@
     <plurals name="voidhack_library_requested"><item quantity="one">%d download requested</item><item quantity="other">%d downloads requested</item></plurals>
     <plurals name="voidhack_library_added"><item quantity="one">%d library addition requested</item><item quantity="other">%d library additions requested</item></plurals>
     <plurals name="voidhack_library_created"><item quantity="one">%d playlist created</item><item quantity="other">%d playlists created</item></plurals>
-    <plurals name="voidhack_library_existing"><item quantity="one">%d matching playlist skipped</item><item quantity="other">%d matching playlists skipped</item></plurals>
+    <plurals name="voidhack_library_existing"><item quantity="one">%d matching playlist kept</item><item quantity="other">%d matching playlists kept</item></plurals>
+    <plurals name="voidhack_library_removed_songs"><item quantity="one">%d song removed</item><item quantity="other">%d songs removed</item></plurals>
+    <plurals name="voidhack_library_removed_playlists"><item quantity="one">%d playlist removed</item><item quantity="other">%d playlists removed</item></plurals>
     <plurals name="voidhack_library_unresolved_tracks"><item quantity="one">%d unresolved track skipped</item><item quantity="other">%d unresolved tracks skipped</item></plurals>
     <plurals name="voidhack_library_unresolved_playlists"><item quantity="one">%d playlist with missing tracks skipped</item><item quantity="other">%d playlists with missing tracks skipped</item></plurals>
 </resources>
