@@ -4,9 +4,9 @@ group = "app.voidhack"
 
 patches {
     about {
-        name = "Nich87 Patches"
-        description = "Custom patches by Nich87 for use with Morphe."
-        source = "https://github.com/Nich87/nich87-patches"
+        name = "Nich87 Patches fork"
+        description = "(DO NOT USE) ONLY A FORK FOR MYSELF"
+        source = "https://github.com/hajs110208/nich87-patches"
         author = "Nich87"
         contact = "https://github.com/Nich87/nich87-patches/issues"
         website = "https://github.com/Nich87/nich87-patches"
